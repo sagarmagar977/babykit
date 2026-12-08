@@ -307,10 +307,20 @@ export function Navbar() {
       )}
     </header>
 
-      {/* Left Slide-Over Mobile Drawer — Sibling outside <header> so backdrop-blur never traps fixed positioning */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-x-0 top-16 bottom-0 z-50 flex md:hidden">
-          <div className="flex h-full w-72 max-w-[82vw] flex-col overflow-y-auto bg-white px-5 py-5 shadow-2xl">
+      {/* Left Slide-In Mobile Drawer — Sibling outside <header> so backdrop-blur never traps fixed positioning */}
+      <div
+        className={`fixed inset-x-0 top-16 bottom-0 z-50 flex transition-opacity duration-300 ease-out md:hidden ${
+          mobileMenuOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        <div
+          className={`relative z-10 flex h-full w-[80vw] max-w-xs flex-col overflow-y-auto bg-white px-5 py-5 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+            mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
             <form
               onSubmit={handleSearch}
               className="flex overflow-hidden rounded-md border border-gray-300 focus-within:border-black"
@@ -411,11 +421,10 @@ export function Navbar() {
 
           {/* Right Dimmed Backdrop */}
           <div
-            className="flex-1 bg-black/40"
+            className="fixed inset-x-0 top-16 bottom-0 bg-black/40"
             onClick={() => setMobileMenuOpen(false)}
           />
-        </div>
-      )}
+      </div>
     </>
   );
 }

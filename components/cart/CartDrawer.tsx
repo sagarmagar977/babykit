@@ -39,8 +39,6 @@ export function CartDrawer() {
     text: string;
   } | null>(null);
 
-  if (!isCartOpen) return null;
-
   const finalNpr = Math.max(0, subtotalNpr - discountNpr);
   const finalUsd = Math.max(0, Number((subtotalUsd - discountUsd).toFixed(2)));
 
@@ -60,19 +58,28 @@ export function CartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className={`fixed inset-0 z-50 flex justify-end transition-opacity duration-300 ease-out ${
+        isCartOpen
+          ? "pointer-events-auto opacity-100"
+          : "pointer-events-none opacity-0"
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="Shopping Cart"
+      aria-hidden={!isCartOpen}
     >
-      {/* Dimmed Backdrop — Exact Zookti Overlay */}
+      {/* Dimmed Backdrop */}
       <div
         className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
         onClick={closeCart}
       />
 
-      {/* Right Slide-Over Panel */}
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+      {/* Right Slide-In Panel — Leaves dimmed page visible on mobile left edge */}
+      <aside
+        className={`relative z-10 flex h-full w-[86vw] max-w-md flex-col bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          isCartOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
         {/* Header — Exact Zookti Cart Drawer Header */}
         <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
           <div className="flex items-center gap-2.5">
