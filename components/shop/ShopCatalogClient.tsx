@@ -3,12 +3,18 @@
 import React, { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
+  ArrowDownUp,
   ChevronDown,
   ChevronUp,
+  CircleDollarSign,
   Filter,
+  Layers,
   RotateCcw,
   Search,
+  ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
+  Tag,
   X,
 } from "lucide-react";
 import {
@@ -29,24 +35,29 @@ const PAGE_SIZE = 9;
 
 interface FilterAccordionProps {
   title: string;
+  icon?: React.ReactNode;
   defaultOpen?: boolean;
   children: React.ReactNode;
 }
 
 function FilterAccordion({
   title,
+  icon,
   defaultOpen = true,
   children,
 }: FilterAccordionProps) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4">
+    <div className="rounded-xl border border-gray-100 bg-[#FAFAFA] p-4">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between text-left text-xs font-bold text-black"
       >
-        <span>{title}</span>
+        <span className="inline-flex items-center gap-2">
+          {icon}
+          {title}
+        </span>
         {open ? (
           <ChevronUp className="h-4 w-4 text-gray-500" />
         ) : (
@@ -158,9 +169,30 @@ export function ShopCatalogClient() {
     (query.trim() ? 1 : 0);
 
   const filterSidebarContent = (
-    <div className="space-y-3.5">
+    <div className="space-y-4">
+      {/* Zookti-style Filters Heading + Sidebar Search Input */}
+      <div>
+        <h2 className="text-base font-extrabold text-black">Filters</h2>
+        <div className="relative mt-3">
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
+            placeholder="Search products..."
+            className="w-full rounded-md border border-gray-300 bg-white py-2 pr-3 pl-9 text-xs text-black placeholder:text-gray-400 focus:border-black focus:outline-none"
+          />
+        </div>
+      </div>
+
       {/* Price Card — Exact Zookti Sidebar Card */}
-      <FilterAccordion title={`Price (${currency})`}>
+      <FilterAccordion
+        title={`Price (${currency})`}
+        icon={<CircleDollarSign className="h-3.5 w-3.5 text-gray-700" />}
+      >
         <div className="flex items-center gap-2">
           <input
             type="number"
@@ -171,7 +203,7 @@ export function ShopCatalogClient() {
               setPage(1);
             }}
             placeholder="Min"
-            className="w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-xs text-black focus:border-black focus:outline-none"
+            className="w-full rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-black focus:border-black focus:outline-none"
           />
           <span className="text-xs text-gray-400">to</span>
           <input
@@ -183,13 +215,16 @@ export function ShopCatalogClient() {
               setPage(1);
             }}
             placeholder="Max"
-            className="w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-xs text-black focus:border-black focus:outline-none"
+            className="w-full rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-black focus:border-black focus:outline-none"
           />
         </div>
       </FilterAccordion>
 
       {/* Stage / Age */}
-      <FilterAccordion title="Stage / Age">
+      <FilterAccordion
+        title="Stage / Age"
+        icon={<Sparkles className="h-3.5 w-3.5 text-gray-700" />}
+      >
         <div className="flex flex-wrap gap-1.5">
           {LIFECYCLE_STAGES.map((stage) => {
             const active = selectedStages.includes(stage.id);
@@ -214,14 +249,17 @@ export function ShopCatalogClient() {
       </FilterAccordion>
 
       {/* Category */}
-      <FilterAccordion title="Category">
+      <FilterAccordion
+        title="Category"
+        icon={<Layers className="h-3.5 w-3.5 text-gray-700" />}
+      >
         <div className="space-y-1.5">
           {CATEGORIES.map((cat) => {
             const active = selectedCategories.includes(cat.slug);
             return (
               <label
                 key={cat.slug}
-                className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-xs font-medium text-gray-800 hover:bg-gray-50"
+                className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-xs font-medium text-gray-800 hover:bg-white"
               >
                 <input
                   type="checkbox"
@@ -243,7 +281,11 @@ export function ShopCatalogClient() {
       </FilterAccordion>
 
       {/* Brand */}
-      <FilterAccordion title="Brand" defaultOpen={false}>
+      <FilterAccordion
+        title="Brand"
+        icon={<Tag className="h-3.5 w-3.5 text-gray-700" />}
+        defaultOpen={false}
+      >
         <div className="flex flex-wrap gap-1.5">
           {allBrands.map((brand) => {
             const active = selectedBrands.includes(brand);
@@ -268,7 +310,10 @@ export function ShopCatalogClient() {
       </FilterAccordion>
 
       {/* Safe Ingredients & Materials */}
-      <FilterAccordion title="Safe Materials & Tags">
+      <FilterAccordion
+        title="Safe Materials & Tags"
+        icon={<ShieldCheck className="h-3.5 w-3.5 text-gray-700" />}
+      >
         <div className="flex flex-wrap gap-1.5">
           {ALL_SAFETY_TAGS.map((tag) => {
             const active = selectedSafetyTags.includes(tag);
@@ -316,26 +361,21 @@ export function ShopCatalogClient() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Left Sticky Sidebar */}
+        {/* Left Sticky Scrollable Sidebar */}
         <aside className="hidden lg:col-span-3 lg:block">
-          <div className="sticky top-28">{filterSidebarContent}</div>
+          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2">
+            {filterSidebarContent}
+          </div>
         </aside>
 
         {/* Right Product Listing Column */}
         <div className="lg:col-span-9">
-          <div className="flex flex-col gap-4 border-b border-gray-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-black">
-                Browse Products
-              </h1>
-              <p className="mt-0.5 text-xs text-gray-500">
-                {results.length} {results.length === 1 ? "product" : "products"}{" "}
-                · Currency:{" "}
-                <span className="font-semibold text-black">{currency}</span>
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-2">
+            <h1 className="text-2xl font-black tracking-tight text-black">
+              Browse Products
+            </h1>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
@@ -345,22 +385,9 @@ export function ShopCatalogClient() {
                 Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ""}
               </button>
 
-              <div className="relative flex-1 sm:w-56 sm:flex-none">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Search products..."
-                  className="w-full rounded-lg border border-gray-300 bg-white py-2 pr-3 pl-8 text-xs text-black focus:border-black focus:outline-none"
-                />
-              </div>
-
-              <label className="inline-flex items-center gap-1.5 text-xs text-gray-600">
-                <span className="hidden sm:inline">Sort:</span>
+              <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-black">
+                <ArrowDownUp className="h-3.5 w-3.5 text-gray-700" />
+                <span>Sort:</span>
                 <select
                   value={sort}
                   onChange={(e) => {
@@ -369,7 +396,7 @@ export function ShopCatalogClient() {
                     );
                     setPage(1);
                   }}
-                  className="rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs font-semibold text-black focus:border-black focus:outline-none"
+                  className="cursor-pointer bg-transparent py-1 pr-1 text-xs font-semibold text-black focus:outline-none"
                 >
                   <option value="newest">Newest</option>
                   <option value="featured">Featured</option>
