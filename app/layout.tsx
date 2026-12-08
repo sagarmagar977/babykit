@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   description:
     "Pediatrician-vetted pregnancy care, postpartum recovery kits, organic baby apparel, feeding nutrition, OTC health care, and early learning toys.",
   icons: {
-    icon: "/images/favicon/favicon.png",
-    shortcut: "/images/favicon/favicon.png",
-    apple: "/images/favicon/favicon.png",
+    icon: "/images/favicon/favicon.png?v=2",
+    shortcut: "/images/favicon/favicon.png?v=2",
+    apple: "/images/favicon/favicon.png?v=2",
   },
 };
 
