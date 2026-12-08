@@ -5,6 +5,7 @@ import { StoreProvider } from "@/components/providers/StoreProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -36,6 +37,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
+          <WhatsAppFloat />
         </StoreProvider>
       </body>
     </html>
