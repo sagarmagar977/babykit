@@ -17,7 +17,7 @@ export function WhatsAppFloat() {
 
   return (
     <a
-      href="https://wa.me/9779851187463?text=Hi%20Babykit%2C%20I%20have%20a%20question%20about%20your%20products."
+      href="https://wa.me/9779847943591?text=Hi%20Babykit%2C%20I%20have%20a%20question%20about%20your%20products."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Babykit on WhatsApp"
@@ -39,3 +39,4 @@ export function WhatsAppFloat() {
     </a>
   );
 }
+
