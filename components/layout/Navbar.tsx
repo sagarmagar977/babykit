@@ -44,7 +44,8 @@ export function Navbar() {
   const regionCode = currency === "NPR" ? "NP" : "US";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-md">
+    <>
+      <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-md">
       {/* Exact Zookti Responsive Top Bar */}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         {/* Left Cluster: Mobile Hamburger (leftmost) + Babykit Logo */}
@@ -304,8 +305,9 @@ export function Navbar() {
           </form>
         </div>
       )}
+    </header>
 
-      {/* Left Slide-Over Mobile Drawer — Exact Zookti Mobile Menu */}
+      {/* Left Slide-Over Mobile Drawer — Sibling outside <header> so backdrop-blur never traps fixed positioning */}
       {mobileMenuOpen && (
         <div className="fixed inset-x-0 top-16 bottom-0 z-50 flex md:hidden">
           <div className="flex h-full w-72 max-w-[82vw] flex-col overflow-y-auto bg-white px-5 py-5 shadow-2xl">
@@ -414,6 +416,6 @@ export function Navbar() {
           />
         </div>
       )}
-    </header>
+    </>
   );
 }
