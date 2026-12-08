@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   title: "Babykit — Maternity, Postpartum & Baby Care Essentials",
   description:
     "Pediatrician-vetted pregnancy care, postpartum recovery kits, organic baby apparel, feeding nutrition, OTC health care, and early learning toys.",
+  icons: {
+    icon: "/images/favicon/favicon.png",
+    shortcut: "/images/favicon/favicon.png",
+    apple: "/images/favicon/favicon.png",
+  },
 };
 
 export default function RootLayout({
