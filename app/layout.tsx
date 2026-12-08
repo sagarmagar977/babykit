@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { StoreProvider } from "@/components/providers/StoreProvider";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Babykit — Maternity, Postpartum & Baby Care Essentials",
+  description:
+    "Pediatrician-vetted pregnancy care, postpartum recovery kits, organic baby apparel, feeding nutrition, OTC health care, and early learning toys.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={plusJakarta.variable}>
+      <body className="flex min-h-screen flex-col bg-white text-[#111111] antialiased">
+        <StoreProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <CartDrawer />
+        </StoreProvider>
+      </body>
+    </html>
+  );
+}
+
